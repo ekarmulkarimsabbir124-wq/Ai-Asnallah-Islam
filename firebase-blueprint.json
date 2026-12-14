@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global storefront branding, favicon, colors, hero slides, section settings, and footer configuration.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "brandSub": { "type": "string", "maxLength": 60 },
+        "logoType": { "type": "string", "enum": ["text", "image"] },
+        "logoImageUrl": { "type": "string", "maxLength": 300000 },
+        "faviconUrl": { "type": "string", "maxLength": 300000 },
+        "siteTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "helplineText": { "type": "string", "maxLength": 120 },
+        "helplinePhone": { "type": "string", "maxLength": 40 },
+        "topBarBg": { "type": "string", "maxLength": 20, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "headerBg": { "type": "string", "maxLength": 20, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accentColor": { "type": "string", "maxLength": 20, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "featuredTitle": { "type": "string", "maxLength": 80 },
+        "topTitle": { "type": "string", "maxLength": 80 },
+        "summerTitle": { "type": "string", "maxLength": 80 },
+        "showFeatured": { "type": "boolean" },
+        "showTop": { "type": "boolean" },
+        "showSummer": { "type": "boolean" },
+        "footerTaglinePrefix": { "type": "string", "maxLength": 60 },
+        "footerTaglineRest": { "type": "string", "maxLength": 240 },
+        "contactEmail": { "type": "string", "maxLength": 120 },
+        "contactLocation": { "type": "string", "maxLength": 120 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "messengerUrl": { "type": "string", "maxLength": 300 },
+        "copyrightText": { "type": "string", "maxLength": 200 },
+        "aboutText": { "type": "string", "maxLength": 2000 },
+        "refundPolicyText": { "type": "string", "maxLength": 2000 },
+        "privacyPolicyText": { "type": "string", "maxLength": 2000 },
+        "termsText": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "logoType", "siteTitle", "helplinePhone", "copyrightText"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "E-commerce product item displayed across storefront sections and shop.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 300000 },
+        "discountPercent": { "type": "number" },
+        "isHot": { "type": "boolean" },
+        "isSoldOut": { "type": "boolean" },
+        "oldPrice": { "type": "number" },
+        "price": { "type": "number" },
+        "maxPrice": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 60 },
+        "origin": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "image", "price"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe user account metadata without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["customer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII for a registered user (email, phone, shipping address).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record containing items, total, status, and delivery details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "address": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "deliveryZone": { "type": "string", "enum": ["inside_dhaka", "outside_dhaka"] },
+        "deliveryCharge": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bkash"] },
+        "subtotal": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["Confirmed", "Packing", "On the Way", "Delivered", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerName", "phone", "address", "deliveryZone", "deliveryCharge", "paymentMethod", "subtotal", "total", "status"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Admin role marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global storefront branding, logo, favicon, footer, hero slides, and policy configuration."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront product catalog documents."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered customer account metadata."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private customer PII isolated under owner/admin gate."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders; read/list restricted to order owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Admin role assignment documents."
+    }
+  }
+}

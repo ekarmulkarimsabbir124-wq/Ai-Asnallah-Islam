@@ -1,0 +1,6 @@
+{
+  "name": "Ar-Rizq Essentials",
+  "description": "Ar-Rizq Essentials — Pure honey, nuts, Arabian dates, Khejurer Gur, seasonal mangoes, and organic essentials in Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

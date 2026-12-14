@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-gold: #e5a91a;
+    --brand-gold-hover: #cf9612;
+    --brand-red: #d92027;
+    --brand-black: #0a0a0a;
+    --surface-gray: #f4f4f4;
+  }
+
+  html {
+    font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+}
+
+.font-bengali {
+  font-family: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+}
+
+.font-brand {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
